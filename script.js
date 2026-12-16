@@ -35,7 +35,7 @@ document.querySelectorAll(".magnetic").forEach(el => {
 });
 
 // ===== Typing effect =====
-const roles = ["Web Developer", "AI Agent Builder", "Computer Engineering Student", "Automation Lover", "Graphic Designer"];
+const roles = ["Vibe Coder", "AI Prompt Engineer", "Graphic Designer", "Web Developer", "AI Agent Builder", "Computer Engineering Student"];
 let role = 0, letter = 0, deleting = false;
 const typing = document.getElementById("typing");
 (function type() {
@@ -53,7 +53,9 @@ const lines = [
   '<span class="p">$</span> whoami',
   '<span class="s">Muhammad Saad Raza</span>',
   '<span class="p">$</span> cat skills.txt',
-  'HTML · CSS · JavaScript · PHP · C++',
+  'Illustrator · Photoshop · Figma · WordPress',
+  '<span class="p">$</span> antigravity --vibe-coding',
+  '<span class="s">✓</span> AI prompting: kaam nikalwana aata hai',
   '<span class="p">$</span> ./build --project attendance-system',
   '<span class="s">✓ LIVE</span> — used daily by teachers',
   '<span class="p">$</span> ./jarvis --start',
@@ -69,14 +71,16 @@ let li = 0;
 })();
 
 // ===== Marquee =====
-const words = ["WEB DEVELOPMENT ✦", "AI AGENTS ✦", "AUTOMATION ✦", "C++ ✦", "GRAPHIC DESIGN ✦", "JARVIS ✦"];
+const words = ["VIBE CODING ✦", "GRAPHIC DESIGN ✦", "AI AGENTS ✦", "WEB DEVELOPMENT ✦", "WORDPRESS ✦", "FIGMA ✦", "ARDUINO ✦", "JARVIS ✦"];
 document.getElementById("marqueeTrack").innerHTML =
   [...words, ...words, ...words, ...words].map(w => `<span>${w}</span>`).join("");
 
 // ===== Skills =====
 const skills = [
-  ["HTML & CSS", 80], ["JavaScript", 65], ["PHP & MySQL", 70], ["C++", 65],
-  ["Python", 55], ["Adobe Illustrator", 85], ["AI Agents", 75], ["Web Hosting", 70]
+  ["AI Prompting & Vibe Coding", 90], ["Graphic Designing", 90],
+  ["Adobe Illustrator", 85], ["Photoshop & CorelDRAW", 80],
+  ["HTML, CSS & JavaScript", 75], ["WordPress", 72],
+  ["Canva & Figma", 78], ["PHP, MySQL & C++", 68]
 ];
 document.getElementById("skillsGrid").innerHTML = skills.map(([name, level]) => `
   <div class="skill">
@@ -84,7 +88,7 @@ document.getElementById("skillsGrid").innerHTML = skills.map(([name, level]) => 
     <div class="bar"><div class="fill" data-level="${level}"></div></div>
   </div>`).join("");
 document.getElementById("pillCloud").innerHTML =
-  ["HTML5","CSS3","JavaScript","PHP","MySQL","C++","Python","Git","GitHub","Illustrator","Canva","WordPress","Hosting","AI Tools","Arduino","Robotics"]
+  ["Antigravity","AI Prompting","Vibe Coding","Illustrator","Photoshop","CorelDRAW","Figma","Canva","WordPress","HTML5","CSS3","JavaScript","PHP","MySQL","C++","GitHub","Arduino","Hardware","Robotics","UAVs"]
   .map(s => `<span>${s}</span>`).join("");
 
 // ===== Scroll reveal, bars, counters =====
@@ -180,13 +184,41 @@ function resize() {
   }));
 }
 resize(); addEventListener("resize", resize);
+const mouse = { x: -9999, y: -9999 };
+addEventListener("mousemove", e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+addEventListener("touchmove", e => { mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; }, { passive: true });
+addEventListener("mouseleave", () => { mouse.x = -9999; mouse.y = -9999; });
+addEventListener("click", e => {
+  dots.forEach(d => {
+    const dx = d.x - e.clientX, dy = d.y - e.clientY, dist = Math.hypot(dx, dy) || 1;
+    if (dist < 220) { d.vx += dx / dist * 2.4; d.vy += dy / dist * 2.4; }
+  });
+});
 (function draw() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   dots.forEach(d => {
+    // mouse ke paas wale dots door bhagte hain (cher char!)
+    const dx = d.x - mouse.x, dy = d.y - mouse.y, dist = Math.hypot(dx, dy);
+    if (dist < 130 && dist > 0) { d.vx += dx / dist * 0.055; d.vy += dy / dist * 0.055; }
+    d.vx *= 0.985; d.vy *= 0.985;                       // friction
+    if (Math.abs(d.vx) < 0.12) d.vx += (Math.random() - 0.5) * 0.03;
+    if (Math.abs(d.vy) < 0.12) d.vy += (Math.random() - 0.5) * 0.03;
     d.x += d.vx; d.y += d.vy;
     if (d.x < 0 || d.x > canvas.width) d.vx *= -1;
     if (d.y < 0 || d.y > canvas.height) d.vy *= -1;
+    d.x = Math.max(0, Math.min(canvas.width, d.x));
+    d.y = Math.max(0, Math.min(canvas.height, d.y));
   });
+  // mouse se neural links
+  dots.forEach(d => {
+    const dist = Math.hypot(d.x - mouse.x, d.y - mouse.y);
+    if (dist < 190) {
+      ctx.strokeStyle = `rgba(34,211,238,${(1 - dist / 190) * 0.75})`;
+      ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+    }
+  });
+  ctx.lineWidth = 1;
   for (let i = 0; i < dots.length; i++) for (let j = i + 1; j < dots.length; j++) {
     const dx = dots[i].x - dots[j].x, dy = dots[i].y - dots[j].y, dist = Math.hypot(dx, dy);
     if (dist < 125) {
@@ -198,3 +230,17 @@ resize(); addEventListener("resize", resize);
   dots.forEach(d => { ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill(); });
   requestAnimationFrame(draw);
 })();
+
+
+// ===== Mobile bottom nav: active tab on scroll =====
+const navLinks = document.querySelectorAll("#bottomNav a[href^='#']");
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + entry.target.id));
+  });
+}, { rootMargin: "-40% 0px -55% 0px" });
+["home", "skills", "projects", "contact"].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) spy.observe(el);
+});
