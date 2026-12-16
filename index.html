@@ -1,239 +1,130 @@
-<!-- Browser ko batata hai ke yeh modern HTML5 document hai -->
 <!DOCTYPE html>
-
-<!-- HTML document yahan se shuru hota hai, lang="en" ka matlab page ki language English hai -->
 <html lang="en">
-
-<!-- Head section mein page ki settings aur metadata hota hai (yeh screen par nazar nahi aata) -->
 <head>
-  <!-- Character encoding UTF-8 set karta hai taake har tarah ke text aur symbols sahi dikhen -->
-  <meta charset="UTF-8">
-
-  <!-- Page ko mobile aur har screen size ke mutabiq responsive banata hai -->
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <!-- Browser ke tab mein jo naam nazar aata hai -->
-  <title>Muhammad Saad Raza | Portfolio</title>
-
-  <!-- Google aur search engines ke liye page ka mukhtasar taaruf (SEO ke liye) -->
-  <meta name="description" content="Portfolio of Muhammad Saad Raza, BS Computer Engineering student at IST Islamabad.">
-
-  <!-- Bahar ki CSS file (style.css) ko is HTML page ke sath jorta hai -->
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Saad Raza — Portfolio</title>
+<link rel="stylesheet" href="style.css">
 </head>
-
-<!-- Body mein woh sab kuch aata hai jo user ko website par nazar aata hai -->
 <body>
+<canvas id="particles"></canvas>
+<div class="glow glow1"></div><div class="glow glow2"></div>
 
-  <!-- Navigation bar (upar ka menu), aria-label screen readers ko batata hai ke yeh Main menu hai -->
-  <nav class="nav" aria-label="Main">
-    <!-- Content ko center aur limited width mein rakhne ke liye wrapper div -->
-    <div class="wrap">
-      <!-- Page ke andar mojood "about" section par jump karne ka link -->
-      <a href="#about">About</a>
-      <!-- "education" section par jane ka link -->
-      <a href="#education">Education</a>
-      <!-- "skills" section par jane ka link -->
-      <a href="#skills">Skills</a>
-      <!-- "projects" section par jane ka link -->
-      <a href="#projects">Projects</a>
-      <!-- "workshops" section par jane ka link -->
-      <a href="#workshops">Workshops</a>
-      <!-- "contact" section par jane ka link -->
-      <a href="#contact">Contact</a>
-    </div>
+<header class="nav">
+  <a class="logo" href="#home">SAAD<span>.</span></a>
+  <nav id="menu">
+    <a href="#about">About</a><a href="#education">Education</a>
+    <a href="#skills">Skills</a><a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
   </nav>
+  <button id="themeBtn" title="Change theme">☀️</button>
+  <button id="menuBtn">☰</button>
+</header>
 
-  <!-- Page ka top intro / hero section -->
-  <header class="hero">
-    <!-- Hero content ko align karne ke liye wrapper div -->
-    <div class="wrap">
-      <!-- Apni photo isi folder mein photo.jpg naam se rakho. Na ho to initials dikhenge. -->
-      <!-- Profile picture aur fallback initials ka container -->
-      <div class="photo">
-        <!-- Image load karta hai; agar myphoto.png na mile to onerror="this.remove()" is img tag ko hata deta hai -->
-        <img src="myphoto.png" alt="Photo of Muhammad Saad Raza" onerror="this.remove()">
-        <!-- Fallback initials (MS); aria-hidden="true" ka matlab screen reader isay ignore karega -->
-        <span aria-hidden="true">MS</span>
-      </div>
-      <!-- Naam aur role ko ek sath group karne ke liye div -->
-      <div>
-        <!-- Page ki sab se bari aur main heading (aapka naam) -->
-        <h1>Muhammad Saad Raza</h1>
-        <!-- Aapka short introduction / role, styling ke liye class="role" di gayi hai -->
-        <p class="role">BS Computer Engineering student at IST, web developer and AI agent builder</p>
-      </div>
+<main>
+<section id="home" class="hero reveal">
+  <div class="hero-text">
+    <p class="badge">● Available for projects &amp; learning</p>
+    <h1>Hi, I'm <span class="grad">Muhammad<br>Saad Raza</span></h1>
+    <h2>I am a <span id="typing"></span><span class="cursor">|</span></h2>
+    <p class="intro">Computer Engineering student at IST Islamabad who builds
+    websites, AI agents and automation tools that do real work for real people.</p>
+    <div class="buttons">
+      <a class="btn primary" href="#projects">View My Work →</a>
+      <a class="btn ghost" href="#contact">Contact Me</a>
     </div>
-  </header>
+    <div class="stats">
+      <div><b class="count" data-target="6">0</b><small>Projects</small></div>
+      <div><b class="count" data-target="8">0</b><small>Skills</small></div>
+      <div><b class="count" data-target="1">0</b><small>Live System</small></div>
+    </div>
+  </div>
+  <div class="hero-card tilt">
+    <div class="avatar">SR</div>
+    <h3>Muhammad Saad Raza</h3>
+    <p>BS Computer Engineering</p>
+    <p class="muted">Institute of Space Technology<br>Roll No: 261401004</p>
+    <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>AI Agents</span></div>
+  </div>
+</section>
 
-  <!-- Website ka main content yahan se shuru hota hai -->
-  <main>
+<section id="about" class="section reveal">
+  <p class="kicker">01 — ABOUT</p><h2 class="title">Builder first, <span class="grad">student always.</span></h2>
+  <div class="grid2">
+    <p class="big">I am a first-semester Computer Engineering student at the Institute of
+    Space Technology (IST), Islamabad. I build websites and AI-based tools, and I have
+    already deployed a working attendance system used by college teachers.</p>
+    <div class="info-card">
+      <p>📍 Chakwal / Islamabad, Pakistan</p>
+      <p>🎓 BS Computer Engineering — IST</p>
+      <p>🤖 Interests: AI, Automation, Robotics</p>
+      <p>🎤 Event hosting &amp; naat recitation</p>
+    </div>
+  </div>
+</section>
 
-    <!-- About section; id="about" isay nav ke #about link se jorta hai -->
-    <section id="about">
-      <!-- Content ko align karne ke liye wrapper -->
-      <div class="wrap">
-        <!-- Section ki heading -->
-        <h2>About me</h2>
-        <!-- Pehla paragraph: university aur shehar ka zikr -->
-        <p>I am a first-semester Computer Engineering student at the Institute of Space Technology (IST), Islamabad. I am from Chakwal.</p>
-        <!-- Doosra paragraph: web dev, freelancing aur AI agents ka zikr -->
-        <p>I build websites with HTML, CSS, PHP and MySQL, and I work as a freelancer in web development and graphic design. I also build AI agents and have sold a couple to clients.</p>
-        <!-- Teesra paragraph: interests ka zikr -->
-        <p>I am interested in hardware and embedded systems, hackathons and automation.</p>
-      </div>
-    </section>
+<section id="education" class="section reveal">
+  <p class="kicker">02 — EDUCATION</p><h2 class="title">My <span class="grad">journey</span></h2>
+  <div class="timeline">
+    <div class="time-card"><span>2026 — Present</span><h3>BS Computer Engineering</h3><p>Institute of Space Technology, Islamabad</p></div>
+    <div class="time-card"><span>2026</span><h3>FSc (ICS)</h3><p>Kips College, Chakwal</p></div>
+    <div class="time-card"><span>2024</span><h3>Matric (Science)</h3><p>Dar-e-Arqam Schools, Chakwal</p></div>
+  </div>
+</section>
 
-    <!-- Education section; id="education" nav link ke liye hai -->
-    <section id="education">
-      <div class="wrap">
-        <!-- Section ki heading -->
-        <h2>Educational background</h2>
+<section id="skills" class="section reveal">
+  <p class="kicker">03 — SKILLS</p><h2 class="title">What I <span class="grad">work with</span></h2>
+  <div class="skills-grid" id="skillsGrid"></div>
+</section>
 
-        <!-- Har degree ke liye alag "item" block -->
-        <div class="item">
-          <!-- Degree ka naam (sub-heading) -->
-          <h3>BS Computer Engineering</h3>
-          <!-- University ka naam -->
-          <p>Institute of Space Technology (IST), Islamabad</p>
-          <!-- Time period, alag styling ke liye class="when" -->
-          <p class="when">2026 to present</p>
-        </div>
+<section id="projects" class="section reveal">
+  <p class="kicker">04 — PROJECTS</p><h2 class="title">Things I have <span class="grad">built</span></h2>
+  <div class="filters">
+    <button class="filter active" data-filter="all">All</button>
+    <button class="filter" data-filter="web">Web</button>
+    <button class="filter" data-filter="ai">AI</button>
+    <button class="filter" data-filter="cpp">C++</button>
+  </div>
+  <div class="projects-grid">
+    <article class="project tilt" data-type="web"><div class="icon">🏫</div><h3>College Attendance System</h3><p>Complete online attendance system in PHP &amp; MySQL — live and used daily by college teachers.</p><span class="live">● LIVE</span></article>
+    <article class="project tilt" data-type="ai"><div class="icon">🤖</div><h3>Jarvis Voice Assistant</h3><p>Voice assistant for my Windows PC that listens, speaks back and controls computer tasks.</p><span>In Progress</span></article>
+    <article class="project tilt" data-type="ai"><div class="icon">✋</div><h3>Hand Gesture PC Control</h3><p>Control the computer with hand gestures through a webcam.</p><span>In Progress</span></article>
+    <article class="project tilt" data-type="cpp"><div class="icon">⚡</div><h3>ClashBuster</h3><p>C++ makeup-class slot booking system with clash detection — PF semester group project.</p><span>Group Project</span></article>
+    <article class="project tilt" data-type="web"><div class="icon">📚</div><h3>City Book Store</h3><p>Multi-page HTML, CSS &amp; JavaScript bookstore website — ICT semester group project.</p><span>Group Project</span></article>
+    <article class="project tilt" data-type="ai"><div class="icon">🧠</div><h3>AI Agents</h3><p>Built and sold AI agents that automate real tasks for clients.</p><span>Freelance</span></article>
+  </div>
+</section>
 
-        <!-- Doosri degree (FSc) ka block -->
-        <div class="item">
-          <h3>FSc (ICS)</h3>
-          <p>Kips College, Chakwal</p>
-          <p class="when">Completed 2026</p>
-        </div>
+<section class="section reveal">
+  <p class="kicker">05 — WORKSHOPS</p><h2 class="title">Learning <span class="grad">beyond class</span></h2>
+  <div class="grid2">
+    <div class="info-card"><h3>🤖 Robotics Workshop</h3><p>Hands-on introduction to basic robotics (2026).</p></div>
+    <div class="info-card"><h3>🔌 Arduino Workshop</h3><p>Practical Arduino and hardware basics.</p></div>
+  </div>
+</section>
 
-        <!-- Teesri degree (Matric) ka block -->
-        <div class="item">
-          <h3>Matric (Science)</h3>
-          <p>Dar-e-Arqam Schools, Chakwal</p>
-          <p class="when">Completed 2024</p>
-        </div>
-      </div>
-    </section>
+<section id="contact" class="section reveal">
+  <p class="kicker">06 — CONTACT</p><h2 class="title">Let's build <span class="grad">something great</span></h2>
+  <div class="grid2">
+    <div class="info-card">
+      <p>✉️ muhammadsaadraza151@gmail.com</p>
+      <p>🌐 www.saad.designzifydigital.com</p>
+      <p>💻 github.com/saad-codes-ce-ist</p>
+      <p>📍 Chakwal / Islamabad, Pakistan</p>
+    </div>
+    <form id="contactForm" class="form">
+      <input id="name" placeholder="Your name">
+      <input id="email" placeholder="Your email">
+      <textarea id="message" rows="4" placeholder="Your message"></textarea>
+      <button class="btn primary" type="submit">Send Message ✉️</button>
+      <p id="formMsg"></p>
+    </form>
+  </div>
+</section>
+</main>
 
-    <!-- Skills section; id="skills" nav link ke liye hai -->
-    <section id="skills">
-      <div class="wrap">
-        <!-- Section ki heading -->
-        <h2>Skills and interests</h2>
-        <!-- Description List (<dl>): category aur uski details dikhane ke liye -->
-        <dl class="skills">
-          <!-- <dt> = Description Term (category ka naam) -->
-          <dt>Web and programming</dt>
-          <!-- <dd> = Description Details (us category ki skills) -->
-          <dd>HTML, CSS, PHP, MySQL, Python (basic), C++ (functions and arrays)</dd>
-
-          <dt>Design and tools</dt>
-          <dd>Adobe Illustrator, Canva, Hostinger hosting, Git and GitHub</dd>
-
-          <dt>AI</dt>
-          <dd>AI agent development and automation</dd>
-
-          <dt>Interests</dt>
-          <dd>Embedded systems, hackathons, freelancing, event hosting, naat recitation</dd>
-        </dl>
-      </div>
-    </section>
-
-    <!-- Projects section; id="projects" nav link ke liye hai -->
-    <section id="projects">
-      <div class="wrap">
-        <!-- Section ki heading -->
-        <h2>Projects and achievements</h2>
-
-        <!-- Project 1 ka block -->
-        <div class="item">
-          <!-- Project ka title aur sath mein <span class="tag"> se status badge ("Live") -->
-          <h3>College attendance system <span class="tag">Live</span></h3>
-          <!-- Project ki short detail -->
-          <p>A web app built with PHP and MySQL. Teachers use it to mark and manage attendance.</p>
-        </div>
-
-        <!-- Project 2 ka block -->
-        <div class="item">
-          <!-- Title aur "In progress" badge -->
-          <h3>ClashBuster <span class="tag">In progress</span></h3>
-          <p>Group project for Programming Fundamentals. A C++ program that finds clashes when teachers book makeup class slots.</p>
-        </div>
-
-        <!-- Project 3 ka block -->
-        <div class="item">
-          <h3>Jarvis voice assistant <span class="tag">In progress</span></h3>
-          <p>A voice assistant that controls a Windows PC with spoken commands.</p>
-        </div>
-
-        <!-- Project 4 ka block -->
-        <div class="item">
-          <h3>Hand gesture PC control <span class="tag">In progress</span></h3>
-          <p>Controls the computer through hand gestures captured by a webcam.</p>
-        </div>
-
-        <!-- Project 5 (bina status tag ke) -->
-        <div class="item">
-          <h3>AI agents for clients</h3>
-          <p>Built and sold one or two AI agents as a freelancer.</p>
-        </div>
-
-        <!-- Achievement 1 -->
-        <div class="item">
-          <h3>Communication Skills group presentation</h3>
-          <p>Presented with a four-member team on the communication process, models, barriers and the 7 Cs.</p>
-        </div>
-
-        <!-- Achievement 2 -->
-        <div class="item">
-          <h3>School events host</h3>
-          <p>Hosted all school events from Grade 8 to 12.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Workshops section; id="workshops" nav link ke liye hai -->
-    <section id="workshops">
-      <div class="wrap">
-        <!-- Section ki heading -->
-        <h2>Workshops attended</h2>
-        <!-- Unordered list (<ul>) simple styling class ke sath -->
-        <ul class="simple">
-          <!-- List item 1 -->
-          <li>Arduino workshop (2026)</li>
-          <!-- List item 2 -->
-          <li>Robotics workshop (2026)</li>
-          <!-- List item 3 -->
-          <li>Let's Connect Pakistan, a freelancing event in Chakwal with Hisham Sarwar</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Contact section; id="contact" nav link ke liye hai -->
-    <section id="contact">
-      <div class="wrap">
-        <!-- Section ki heading -->
-        <h2>Contact</h2>
-        <!-- Contact details ki list -->
-        <ul class="simple">
-          <!-- mailto: link par click karne se user ki email app khul jati hai -->
-          <li>Email: <a href="mailto:muhammadsaadraza151@gmail.com">muhammadsaadraza151@gmail.com</a></li>
-          <!-- tel: link par click karne se mobile par direct call dialer khul jata hai -->
-          <li>Phone: <a href="tel:+923325772515">0332-5772515</a></li>
-          <!-- Website ka external link -->
-          <li>Website: <a href="https://www.saad.designzifydigital.com">www.saad.designzifydigital.com</a></li>
-        </ul>
-      </div>
-    </section>
-
-  <!-- Main content yahan khatam hota hai -->
-  </main>
-
-  <!-- Page ka sab se neechay wala hissa (footer) -->
-  <footer>Muhammad Saad Raza, IST Islamabad</footer>
-
-<!-- Body yahan khatam hoti hai -->
+<footer><p>© <span id="year"></span> Muhammad Saad Raza · Roll No 261401004 · BS Computer Engineering, IST Islamabad</p></footer>
+<button id="topBtn">↑</button>
+<script src="script.js"></script>
 </body>
-<!-- HTML document yahan khatam hota hai -->
 </html>
