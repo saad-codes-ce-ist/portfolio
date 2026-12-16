@@ -7,123 +7,162 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+<div id="preloader"><div class="pre-inner"><div class="pre-logo">SAAD<span>.</span></div><div class="pre-bar"><div id="preFill"></div></div><p><span id="preNum">0</span>%</p></div></div>
+<div id="progress"></div>
+<div id="cursor"></div><div id="cursorRing"></div>
 <canvas id="particles"></canvas>
-<div class="glow glow1"></div><div class="glow glow2"></div>
+<div class="glow glow1"></div><div class="glow glow2"></div><div class="glow glow3"></div>
 
 <header class="nav">
   <a class="logo" href="#home">SAAD<span>.</span></a>
   <nav id="menu">
-    <a href="#about">About</a><a href="#education">Education</a>
-    <a href="#skills">Skills</a><a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
+    <a href="#about">About</a><a href="#services">Services</a><a href="#skills">Skills</a>
+    <a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
   </nav>
   <button id="themeBtn" title="Change theme">☀️</button>
+  <a class="hire magnetic" href="#contact">Hire Me</a>
   <button id="menuBtn">☰</button>
 </header>
 
 <main>
-<section id="home" class="hero reveal">
-  <div class="hero-text">
-    <p class="badge">● Available for projects &amp; learning</p>
-    <h1>Hi, I'm <span class="grad">Muhammad<br>Saad Raza</span></h1>
-    <h2>I am a <span id="typing"></span><span class="cursor">|</span></h2>
-    <p class="intro">Computer Engineering student at IST Islamabad who builds
-    websites, AI agents and automation tools that do real work for real people.</p>
+<section id="home" class="hero">
+  <div class="hero-bg">SAAD</div>
+  <div class="hero-text reveal">
+    <p class="badge"><span class="pulse"></span> Available for projects</p>
+    <h1>Muhammad<br><span class="grad">Saad Raza</span></h1>
+    <h2>&gt; <span id="typing"></span><span class="cursor">_</span></h2>
+    <p class="intro">Computer Engineering student at IST Islamabad. I build websites,
+    AI agents and automation tools that do real work for real people — not just demos.</p>
     <div class="buttons">
-      <a class="btn primary" href="#projects">View My Work →</a>
-      <a class="btn ghost" href="#contact">Contact Me</a>
+      <a class="btn primary magnetic" href="#projects">Explore My Work ↓</a>
+      <a class="btn ghost magnetic" href="#contact">Let's Talk</a>
     </div>
     <div class="stats">
-      <div><b class="count" data-target="6">0</b><small>Projects</small></div>
-      <div><b class="count" data-target="8">0</b><small>Skills</small></div>
-      <div><b class="count" data-target="1">0</b><small>Live System</small></div>
+      <div><b><span class="count" data-target="6">0</span>+</b><small>Projects Built</small></div>
+      <div><b><span class="count" data-target="8">0</span></b><small>Core Skills</small></div>
+      <div><b><span class="count" data-target="1">0</span></b><small>Live System</small></div>
+      <div><b><span class="count" data-target="2">0</span></b><small>AI Agents Sold</small></div>
     </div>
   </div>
-  <div class="hero-card tilt">
-    <div class="avatar">SR</div>
-    <h3>Muhammad Saad Raza</h3>
-    <p>BS Computer Engineering</p>
-    <p class="muted">Institute of Space Technology<br>Roll No: 261401004</p>
-    <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>AI Agents</span></div>
+
+  <div class="hero-right reveal">
+    <div class="orbit-badge"><svg viewBox="0 0 120 120"><defs><path id="circlePath" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#circlePath">WEB DEVELOPER • AI BUILDER • IST STUDENT • </textPath></text></svg><span>↓</span></div>
+    <div class="terminal tilt">
+      <div class="term-head"><i class="r"></i><i class="y"></i><i class="g"></i><span>saad@portfolio: ~</span></div>
+      <pre id="terminal"></pre>
+    </div>
+    <div class="mini-card tilt">
+      <div class="avatar">SR</div>
+      <div><h3>Muhammad Saad Raza</h3><p>BS Computer Engineering · IST<br>Roll No: 261401004</p></div>
+      <span class="live-dot">● LIVE</span>
+    </div>
   </div>
+  <a class="scroll-down" href="#about">Scroll<span></span></a>
 </section>
+
+<div class="marquee"><div class="marquee-track" id="marqueeTrack"></div></div>
 
 <section id="about" class="section reveal">
-  <p class="kicker">01 — ABOUT</p><h2 class="title">Builder first, <span class="grad">student always.</span></h2>
+  <p class="kicker">01 — ABOUT ME</p>
+  <h2 class="statement">I don't just learn technology.<br><span class="grad">I build with it, ship it,</span><br>and put it to work.</h2>
   <div class="grid2">
-    <p class="big">I am a first-semester Computer Engineering student at the Institute of
-    Space Technology (IST), Islamabad. I build websites and AI-based tools, and I have
-    already deployed a working attendance system used by college teachers.</p>
-    <div class="info-card">
-      <p>📍 Chakwal / Islamabad, Pakistan</p>
-      <p>🎓 BS Computer Engineering — IST</p>
-      <p>🤖 Interests: AI, Automation, Robotics</p>
-      <p>🎤 Event hosting &amp; naat recitation</p>
+    <p class="big">First-semester Computer Engineering student at the Institute of Space
+    Technology, Islamabad. Already deployed a working attendance system used daily by
+    college teachers, built and sold AI agents, and now building Jarvis — a voice
+    assistant for my own PC. Event host and naat khawan since Grade 8.</p>
+    <div class="facts">
+      <div><small>LOCATION</small><b>Chakwal / Islamabad</b></div>
+      <div><small>UNIVERSITY</small><b>IST Islamabad</b></div>
+      <div><small>FOCUS</small><b>AI · Automation · Web</b></div>
+      <div><small>STATUS</small><b class="green">Open to work</b></div>
     </div>
   </div>
 </section>
 
-<section id="education" class="section reveal">
-  <p class="kicker">02 — EDUCATION</p><h2 class="title">My <span class="grad">journey</span></h2>
-  <div class="timeline">
-    <div class="time-card"><span>2026 — Present</span><h3>BS Computer Engineering</h3><p>Institute of Space Technology, Islamabad</p></div>
-    <div class="time-card"><span>2026</span><h3>FSc (ICS)</h3><p>Kips College, Chakwal</p></div>
-    <div class="time-card"><span>2024</span><h3>Matric (Science)</h3><p>Dar-e-Arqam Schools, Chakwal</p></div>
+<section id="services" class="section reveal">
+  <p class="kicker">02 — WHAT I DO</p><h2 class="title">Services that <span class="grad">ship</span></h2>
+  <div class="services-grid">
+    <article class="service tilt"><span class="num">01</span><div class="icon">🌐</div><h3>Web Development</h3><p>Fast, beautiful websites and systems — HTML, CSS, JavaScript, PHP &amp; MySQL with real hosting.</p></article>
+    <article class="service tilt"><span class="num">02</span><div class="icon">🤖</div><h3>AI Agents</h3><p>AI agents that automate real tasks for businesses — built, sold and delivered to clients.</p></article>
+    <article class="service tilt"><span class="num">03</span><div class="icon">⚙️</div><h3>Automation</h3><p>PC automation, voice control and gesture control — making computers work for you.</p></article>
+    <article class="service tilt"><span class="num">04</span><div class="icon">🎨</div><h3>Graphic Design</h3><p>Posters, branding and social media design in Adobe Illustrator and Canva.</p></article>
   </div>
 </section>
 
 <section id="skills" class="section reveal">
-  <p class="kicker">03 — SKILLS</p><h2 class="title">What I <span class="grad">work with</span></h2>
+  <p class="kicker">03 — SKILLS</p><h2 class="title">My <span class="grad">toolkit</span></h2>
   <div class="skills-grid" id="skillsGrid"></div>
+  <div class="pill-cloud" id="pillCloud"></div>
 </section>
 
 <section id="projects" class="section reveal">
-  <p class="kicker">04 — PROJECTS</p><h2 class="title">Things I have <span class="grad">built</span></h2>
+  <p class="kicker">04 — SELECTED WORK</p><h2 class="title">Projects with <span class="grad">proof</span></h2>
   <div class="filters">
-    <button class="filter active" data-filter="all">All</button>
+    <button class="filter active" data-filter="all">All Work</button>
     <button class="filter" data-filter="web">Web</button>
     <button class="filter" data-filter="ai">AI</button>
     <button class="filter" data-filter="cpp">C++</button>
   </div>
   <div class="projects-grid">
-    <article class="project tilt" data-type="web"><div class="icon">🏫</div><h3>College Attendance System</h3><p>Complete online attendance system in PHP &amp; MySQL — live and used daily by college teachers.</p><span class="live">● LIVE</span></article>
-    <article class="project tilt" data-type="ai"><div class="icon">🤖</div><h3>Jarvis Voice Assistant</h3><p>Voice assistant for my Windows PC that listens, speaks back and controls computer tasks.</p><span>In Progress</span></article>
-    <article class="project tilt" data-type="ai"><div class="icon">✋</div><h3>Hand Gesture PC Control</h3><p>Control the computer with hand gestures through a webcam.</p><span>In Progress</span></article>
-    <article class="project tilt" data-type="cpp"><div class="icon">⚡</div><h3>ClashBuster</h3><p>C++ makeup-class slot booking system with clash detection — PF semester group project.</p><span>Group Project</span></article>
-    <article class="project tilt" data-type="web"><div class="icon">📚</div><h3>City Book Store</h3><p>Multi-page HTML, CSS &amp; JavaScript bookstore website — ICT semester group project.</p><span>Group Project</span></article>
-    <article class="project tilt" data-type="ai"><div class="icon">🧠</div><h3>AI Agents</h3><p>Built and sold AI agents that automate real tasks for clients.</p><span>Freelance</span></article>
+    <article class="project tilt" data-type="web"><div class="cover c1"><span>🏫</span><b>01</b></div><div class="p-body"><h3>College Attendance System</h3><p>Complete online attendance system in PHP &amp; MySQL — live and used daily by college teachers.</p><div class="p-tags"><span>PHP</span><span>MySQL</span><span class="live">● LIVE</span></div></div></article>
+    <article class="project tilt" data-type="ai"><div class="cover c2"><span>🤖</span><b>02</b></div><div class="p-body"><h3>Jarvis Voice Assistant</h3><p>Voice assistant for my Windows PC that listens, speaks back and controls computer tasks.</p><div class="p-tags"><span>Python</span><span>Voice AI</span><span>In Progress</span></div></div></article>
+    <article class="project tilt" data-type="ai"><div class="cover c3"><span>✋</span><b>03</b></div><div class="p-body"><h3>Hand Gesture PC Control</h3><p>Control the computer with hand gestures through a webcam — no mouse, no keyboard.</p><div class="p-tags"><span>Webcam</span><span>AI Vision</span><span>In Progress</span></div></div></article>
+    <article class="project tilt" data-type="cpp"><div class="cover c4"><span>⚡</span><b>04</b></div><div class="p-body"><h3>ClashBuster</h3><p>C++ makeup-class slot booking system with smart clash detection — PF semester group project.</p><div class="p-tags"><span>C++</span><span>File Handling</span><span>Group</span></div></div></article>
+    <article class="project tilt" data-type="web"><div class="cover c5"><span>📚</span><b>05</b></div><div class="p-body"><h3>City Book Store</h3><p>Multi-page HTML, CSS &amp; JavaScript bookstore — ICT semester group project on GitHub Pages.</p><div class="p-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></div></article>
+    <article class="project tilt" data-type="ai"><div class="cover c6"><span>🧠</span><b>06</b></div><div class="p-body"><h3>AI Agents for Clients</h3><p>Built and sold AI agents that automate real business tasks — my first freelance income.</p><div class="p-tags"><span>AI Agents</span><span>Freelance</span><span class="live">● SOLD</span></div></div></article>
+  </div>
+</section>
+
+<section id="education" class="section reveal">
+  <p class="kicker">05 — EDUCATION</p><h2 class="title">The <span class="grad">journey</span></h2>
+  <div class="timeline">
+    <div class="time-card tilt"><span>2026 — Present</span><h3>BS Computer Engineering</h3><p>Institute of Space Technology, Islamabad</p><b>Roll No: 261401004</b></div>
+    <div class="time-card tilt"><span>2026</span><h3>FSc (ICS)</h3><p>Kips College, Chakwal</p><b>Computer Science</b></div>
+    <div class="time-card tilt"><span>2024</span><h3>Matric (Science)</h3><p>Dar-e-Arqam Schools, Chakwal</p><b>Science Group</b></div>
+  </div>
+  <div class="grid2 workshops">
+    <div class="info-card tilt"><h3>🤖 Robotics Workshop</h3><p>Hands-on introduction to basic robotics (2026).</p></div>
+    <div class="info-card tilt"><h3>🔌 Arduino Workshop</h3><p>Practical Arduino, sensors and hardware basics.</p></div>
   </div>
 </section>
 
 <section class="section reveal">
-  <p class="kicker">05 — WORKSHOPS</p><h2 class="title">Learning <span class="grad">beyond class</span></h2>
-  <div class="grid2">
-    <div class="info-card"><h3>🤖 Robotics Workshop</h3><p>Hands-on introduction to basic robotics (2026).</p></div>
-    <div class="info-card"><h3>🔌 Arduino Workshop</h3><p>Practical Arduino and hardware basics.</p></div>
+  <p class="kicker">06 — FAQ</p><h2 class="title">Quick <span class="grad">answers</span></h2>
+  <div class="faq">
+    <div class="faq-item"><button>What are you studying? <span>+</span></button><p>BS Computer Engineering at the Institute of Space Technology (IST), Islamabad — first semester.</p></div>
+    <div class="faq-item"><button>What is your biggest project? <span>+</span></button><p>A live college attendance system built with PHP &amp; MySQL, used daily by teachers.</p></div>
+    <div class="faq-item"><button>Do you take freelance work? <span>+</span></button><p>Yes — websites, AI agents and design. Use the contact form below and I will reply.</p></div>
+    <div class="faq-item"><button>What are you building next? <span>+</span></button><p>Jarvis — my own voice assistant and local AI agent for PC automation.</p></div>
   </div>
 </section>
 
 <section id="contact" class="section reveal">
-  <p class="kicker">06 — CONTACT</p><h2 class="title">Let's build <span class="grad">something great</span></h2>
+  <p class="kicker">07 — CONTACT</p>
+  <h2 class="cta-title">Have an idea?<br><span class="grad">Let's build it.</span></h2>
   <div class="grid2">
-    <div class="info-card">
-      <p>✉️ muhammadsaadraza151@gmail.com</p>
-      <p>🌐 www.saad.designzifydigital.com</p>
-      <p>💻 github.com/saad-codes-ce-ist</p>
-      <p>📍 Chakwal / Islamabad, Pakistan</p>
+    <div class="contact-links">
+      <a class="magnetic" href="mailto:muhammadsaadraza151@gmail.com">✉️ muhammadsaadraza151@gmail.com</a>
+      <a class="magnetic" href="https://github.com/saad-codes-ce-ist" target="_blank">💻 github.com/saad-codes-ce-ist</a>
+      <a class="magnetic" href="#">🌐 www.saad.designzifydigital.com</a>
+      <a class="magnetic" href="#">📍 Chakwal / Islamabad, Pakistan</a>
     </div>
     <form id="contactForm" class="form">
       <input id="name" placeholder="Your name">
       <input id="email" placeholder="Your email">
-      <textarea id="message" rows="4" placeholder="Your message"></textarea>
-      <button class="btn primary" type="submit">Send Message ✉️</button>
+      <textarea id="message" rows="4" placeholder="Tell me about your project..."></textarea>
+      <button class="btn primary magnetic" type="submit">Send Message ✉️</button>
       <p id="formMsg"></p>
     </form>
   </div>
 </section>
 </main>
 
-<footer><p>© <span id="year"></span> Muhammad Saad Raza · Roll No 261401004 · BS Computer Engineering, IST Islamabad</p></footer>
+<footer>
+  <div class="footer-name">SAAD RAZA</div>
+  <p>© <span id="year"></span> Muhammad Saad Raza · Roll No 261401004 · BS Computer Engineering, IST Islamabad</p>
+  <p class="muted">Designed &amp; built with HTML, CSS &amp; JavaScript</p>
+</footer>
 <button id="topBtn">↑</button>
 <script src="script.js"></script>
 </body>
